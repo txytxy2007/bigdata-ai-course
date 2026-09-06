@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Agent Skill 一分钟入门 · 速览与自测</title>
+<style>
+  :root{
+    --bg:#f6f8fb; --card:#ffffff; --ink:#1f2733; --muted:#5c6b7a;
+    --line:#e3e9f0; --blue:#185FA5; --blue-bg:#E6F1FB;
+    --teal:#0F6E56; --teal-bg:#E1F5EE;
+    --amber:#854F0B; --amber-bg:#FAEEDA;
+    --purple:#534AB7; --purple-bg:#EEEDFE;
+    --ok:#3B6D11; --ok-bg:#EAF3DE; --bad:#A32D2D; --bad-bg:#FCEBEB;
+    --radius:14px;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{
+    font-family:-apple-system,"Segoe UI","Microsoft YaHei",sans-serif;
+    background:var(--bg); color:var(--ink); line-height:1.65;
+    padding:28px 16px 60px;
+  }
+  .wrap{max-width:860px; margin:0 auto;}
+  header{text-align:center; margin-bottom:22px;}
+  header .kicker{
+    display:inline-block; font-size:12px; font-weight:600; letter-spacing:1px;
+    color:var(--purple); background:var(--purple-bg);
+    border:1px solid #CECBF6; padding:3px 12px; border-radius:999px;
+  }
+  h1{font-size:26px; margin:12px 0 6px; font-weight:700;}
+  header p{color:var(--muted); font-size:14px;}
+  .timer{
+    display:inline-block; margin-top:10px; font-size:13px; font-weight:600;
+    color:var(--amber); background:var(--amber-bg);
+    border:1px dashed #EF9F27; padding:4px 14px; border-radius:10px;
+  }
+  section{background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:22px 24px; margin-bottom:18px;}
+  h2{font-size:18px; margin-bottom:4px; display:flex; align-items:center; gap:8px;}
+  h2 .no{
+    flex:none; width:24px; height:24px; border-radius:8px; font-size:13px; font-weight:700;
+    display:inline-flex; align-items:center; justify-content:center; color:#fff;
+  }
+  .sub{color:var(--muted); font-size:13px; margin-bottom:14px;}
+  .cards{display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:12px;}
+  .card{border:1px solid var(--line); border-radius:12px; padding:14px 16px; background:#fbfcfe;}
+  .card h3{font-size:15px; margin-bottom:6px;}
+  .card p{font-size:13px; color:#33414f;}
+  .card.blue h3{color:var(--blue);} .card.blue{background:var(--blue-bg);}
+  .card.teal h3{color:var(--teal);} .card.teal{background:var(--teal-bg);}
+  .card.amber h3{color:var(--amber);} .card.amber{background:var(--amber-bg);}
+  pre{
+    background:#0f1a24; color:#d9e6f2; font-size:12.5px; line-height:1.55;
+    border-radius:10px; padding:14px 16px; overflow-x:auto;
+    font-family:"Cascadia Code",Consolas,monospace;
+  }
+  .dots{list-style:none; margin-top:6px;}
+  .dots li{
+    position:relative; padding:8px 0 8px 26px; font-size:14px; border-bottom:1px dashed var(--line);
+  }
+  .dots li:last-child{border-bottom:none;}
+  .dots li::before{
+    content:""; position:absolute; left:6px; top:15px; width:8px; height:8px; border-radius:50%;
+  }
+  .dots li.d1::before{background:#378ADD;} .dots li.d2::before{background:#1D9E75;}
+  .dots li.d3::before{background:#EF9F27;} .dots li.d4::before{background:#7F77DD;}
+  .dots li.d5::before{background:#D4537E;}
+  .dots li b{color:var(--ink);}
+  .dots li code{background:#eef2f7; border-radius:4px; padding:0 5px; font-size:12.5px; color:#0C447C;}
+  .q{margin-bottom:16px;}
+  .q:last-child{margin-bottom:0;}
+  .q .qt{font-size:14.5px; font-weight:600; margin-bottom:8px;}
+  .q .qt span{display:inline-block; color:#fff; background:var(--purple); border-radius:6px; padding:0 7px; margin-right:6px; font-size:12px;}
+  .opts{display:grid; grid-template-columns:1fr 1fr; gap:8px;}
+  .opt{
+    text-align:left; font-size:13.5px; font-family:inherit; cursor:pointer;
+    padding:9px 12px; border:1.5px solid var(--line); border-radius:9px;
+    background:#fff; color:var(--ink); transition:all .12s ease;
+  }
+  .opt:hover:not(:disabled){border-color:var(--blue); background:var(--blue-bg);}
+  .opt:disabled{cursor:default;}
+  .opt.correct{background:var(--ok-bg); border-color:#97C459; color:var(--ok); font-weight:600;}
+  .opt.wrong{background:var(--bad-bg); border-color:#F09595; color:var(--bad);}
+  .opt.reveal{background:var(--ok-bg); border-color:#97C459; color:var(--ok);}
+  .fb{margin-top:8px; display:none; font-size:13px; padding:9px 12px; border-radius:9px;}
+  .fb.show{display:block;}
+  .fb.good{background:var(--ok-bg); color:var(--ok);}
+  .fb.bad{background:var(--bad-bg); color:var(--bad);}
+  .scorebar{
+    display:flex; align-items:center; gap:14px; margin-top:16px; padding-top:14px;
+    border-top:1px solid var(--line);
+  }
+  #score{font-size:15px; font-weight:700;}
+  #scoreMsg{font-size:13px; color:var(--muted);}
+  button.reset{
+    margin-left:auto; font-size:13px; cursor:pointer; font-family:inherit;
+    padding:7px 16px; border-radius:9px; border:1.5px solid var(--line);
+    background:#fff; color:var(--muted);
+  }
+  button.reset:hover{border-color:var(--blue); color:var(--blue);}
+  .next{
+    background:var(--teal-bg); border:1px solid #5DCAA5; border-radius:12px;
+    padding:14px 18px; font-size:14px; color:#085041;
+  }
+  .next b{display:block; margin-bottom:4px;}
+  .mono{font-family:"Cascadia Code",Consolas,monospace;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <span class="kicker">WORKBUDDY · 概念速览</span>
+    <h1>Agent Skill 一分钟入门</h1>
+    <p>Skill = 教 AI 完成某类任务的「技能包」。读完全页 + 做完自测，大约 60 秒。</p>
+    <span class="timer">⏱ 目标时长：1 分钟</span>
+  </header>
+
+  <section>
+    <h2><span class="no" style="background:#185FA5;">1</span>它是什么？</h2>
+    <div class="sub">Skill 不是软件插件，而是给 AI 看的「说明书 + 材料包」。</div>
+    <div class="cards">
+      <div class="card blue">
+        <h3>📦 本质 = 操作手册</h3>
+        <p>一个文件夹，核心是里面的 <b>SKILL.md</b>。它告诉 AI：「遇到这类任务时，按这些步骤、用这些经验去做」。</p>
+      </div>
+      <div class="card teal">
+        <h3>🗂 一个 Skill 长什么样</h3>
+        <p><b>SKILL.md</b>（说明书，必填）＋ 可选 <b>scripts/</b>（脚本）、<b>references/</b>（参考文档）、<b>assets/</b>（素材模板）。</p>
+      </div>
+      <div class="card amber">
+        <h3>⚡ 什么时候被用到</h3>
+        <p>AI 每次读到技能清单，看 <b>description</b> 觉得「匹配你的请求」，就自动加载并照做。你也可直接点名某个技能。</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="no" style="background:#0F6E56;">2</span>最小 SKILL.md 长什么样？</h2>
+    <div class="sub">只有三段：头部 YAML + 一句话简介 + 分步指令。</div>
+    <pre>---
+name: pdf-merge
+description: 用户要合并多个 PDF 文件时使用。当提到"合并pdf、把几个pdf合成一个"等时也适用。
+---
+
+1. 先检查输入文件都存在。
+2. 按用户给的顺序合并，用 pypdf 完成。
+3. 输出到原文件同目录，命名 output.pdf。
+4. 完成后把文件路径发给用户。</pre>
+    <p style="font-size:13px; color:var(--muted); margin-top:10px;">
+      ⭐ 头部用 <span class="mono">---</span> 包住的叫 YAML <b>frontmatter</b>，其中 <b>name</b> 和 <b>description</b> 是灵魂字段。
+    </p>
+  </section>
+
+  <section>
+    <h2><span class="no" style="background:#854F0B;">3</span>60 秒速记 · 5 个核心点</h2>
+    <ul class="dots">
+      <li class="d1"><b>Skill = 一个文件夹，灵魂是 SKILL.md</b>。AI 先读它，才知道怎么做。</li>
+      <li class="d2"><b>frontmatter 必须写 name + description</b>。name 用简短的「动词短语」（如 pdf-merge、make-chart）。</li>
+      <li class="d3"><b>description 决定 AI 会不会「想起」它</b>。写清触发场景＋关键词，越具体越容易被自动调用。</li>
+      <li class="d4"><b>正文写「可执行的步骤」</b>。分步编号、可验证；复杂逻辑放进 <span class="mono">scripts/</span>，别堆在 md 里。</li>
+      <li class="d5"><b>放在哪决定谁能用</b>：用户级 <span class="mono">~/.workbuddy/skills</span>（所有项目可用）或项目级 <span class="mono">项目/.workbuddy/skills</span>（仅该项目）。</li>
+    </ul>
+  </section>
+
+  <section id="quiz">
+    <h2><span class="no" style="background:#534AB7;">4</span>自测一下（5 题）</h2>
+    <div class="sub">点选答案立即判分。目标：全对，或至少对 4 题。</div>
+
+    <div class="q">
+      <div class="qt"><span>1</span>一个 Skill 的核心指令文件是哪个？</div>
+      <div class="opts">
+        <button class="opt" data-c="0">A. README.md</button>
+        <button class="opt" data-c="1">B. SKILL.md</button>
+        <button class="opt" data-c="0">C. main.py</button>
+        <button class="opt" data-c="0">D. notes.md</button>
+      </div>
+      <div class="fb">解析：AI 通过读取 SKILL.md 学会怎么做；其余文件都只是它的「附件」。</div>
+    </div>
+
+    <div class="q">
+      <div class="qt"><span>2</span>SKILL.md 顶部 frontmatter 中，哪两个字段是必需的？</div>
+      <div class="opts">
+        <button class="opt" data-c="0">A. name 和 version</button>
+        <button class="opt" data-c="1">B. name 和 description</button>
+        <button class="opt" data-c="0">C. trigger 和 steps</button>
+        <button class="opt" data-c="0">D. title 和 summary</button>
+      </div>
+      <div class="fb">解析：<b>name</b>（技能名）＋ <b>description</b>（何时用），两者缺一不可。</div>
+    </div>
+
+    <div class="q">
+      <div class="qt"><span>3</span>想让 AI 在合适的时机「自动想起并调用」某技能，关键是把哪个字段写到位？</div>
+      <div class="opts">
+        <button class="opt" data-c="1">A. description（触发描述）</button>
+        <button class="opt" data-c="0">B. 正文第 1 步</button>
+        <button class="opt" data-c="0">C. scripts 里的脚本</button>
+        <button class="opt" data-c="0">D. 文件夹名称</button>
+      </div>
+      <div class="fb">解析：AI 靠 description 判断请求是否匹配。写清场景＋关键词＝高命中率。</div>
+    </div>
+
+    <div class="q">
+      <div class="qt"><span>4</span>想让某个技能「只在当前项目里生效」，应该把它放在哪里？</div>
+      <div class="opts">
+        <button class="opt" data-c="0">A. ~/.workbuddy/skills</button>
+        <button class="opt" data-c="1">B. 项目根目录/.workbuddy/skills</button>
+        <button class="opt" data-c="0">C. 系统临时目录</button>
+        <button class="opt" data-c="0">D. GitHub 网页上</button>
+      </div>
+      <div class="fb">解析：用户级 skills 对所有项目可见；<b>项目内</b>的 .workbuddy/skills 仅该项目可见。</div>
+    </div>
+
+    <div class="q">
+      <div class="qt"><span>5</span>关于 name 字段的命名，哪种习惯最好？</div>
+      <div class="opts">
+        <button class="opt" data-c="0">A. 一段完整的长句子</button>
+        <button class="opt" data-c="1">B. 简短的动词短语</button>
+        <button class="opt" data-c="0">C. 随意一串数字</button>
+        <button class="opt" data-c="0">D. 中文拼音混合</button>
+      </div>
+      <div class="fb">解析：惯例是用英文「动词-对象」短名（如 make-slides、pdf-merge），易读好引用。</div>
+    </div>
+
+    <div class="scorebar">
+      <span id="score">得分：0 / 5</span>
+      <span id="scoreMsg">开始答题吧～</span>
+      <button class="reset" onclick="resetQuiz()">重新作答</button>
+    </div>
+  </section>
+
+  <section class="next">
+    <b>下一步（可选）</b>
+    想动手实践：直接告诉我「帮我创建一个叫 <span class="mono">lesson-notes</span> 的技能，用于把课程重点整理成笔记」，我带你走一遍完整的 Skill 创建流程。
+  </section>
+
+</div>
+
+<script>
+  var answered = 0, correct = 0, done = false;
+  var qs = document.querySelectorAll('.q');
+  qs.forEach(function(q){
+    var opts = q.querySelectorAll('.opt');
+    var fb = q.querySelector('.fb');
+    opts.forEach(function(opt){
+      opt.addEventListener('click', function(){
+        if (done) return;
+        var isCorrect = opt.getAttribute('data-c') === '1';
+        answered++;
+        opts.forEach(function(o){ o.disabled = true; });
+        if (isCorrect) {
+          opt.classList.add('correct');
+          fb.classList.add('show','good');
+          correct++;
+        } else {
+          opt.classList.add('wrong');
+          fb.classList.add('show','bad');
+          opts.forEach(function(o){ if (o.getAttribute('data-c')==='1') o.classList.add('reveal'); });
+        }
+        updateScore();
+      });
+    });
+  });
+  function updateScore(){
+    document.getElementById('score').textContent = '得分：' + correct + ' / 5';
+    var msg = document.getElementById('scoreMsg');
+    if (answered < 5) msg.textContent = '已完成 ' + answered + ' / 5 题，继续～';
+    else if (correct >= 4) msg.textContent = '🎉 掌握得很棒！60 秒目标达成。';
+    else if (correct >= 2) msg.textContent = '不错，再看一遍上面的速记会更好。';
+    else msg.textContent = '建议回到第 3 节速记，再刷一次。';
+    if (answered === 5) done = true;
+  }
+  function resetQuiz(){
+    answered = 0; correct = 0; done = false;
+    qs.forEach(function(q){
+      q.querySelectorAll('.opt').forEach(function(o){
+        o.disabled = false;
+        o.classList.remove('correct','wrong','reveal');
+      });
+      var fb = q.querySelector('.fb');
+      fb.classList.remove('show','good','bad');
+    });
+    document.getElementById('score').textContent = '得分：0 / 5';
+    document.getElementById('scoreMsg').textContent = '开始答题吧～';
+  }
+</script>
+</body>
+</html>
