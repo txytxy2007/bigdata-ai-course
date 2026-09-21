@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Python 核心语法 → AI 应用 · 13 次课学习地图</title>
+<style>
+  :root{
+    --bg:#F5F7FB;
+    --card:#FFFFFF;
+    --ink:#16233D;
+    --ink-2:#3C4A66;
+    --muted:#6B7A94;
+    --line:#E2E8F2;
+    --py:#185FA5;
+    --py-2:#3776AB;
+    --py-soft:#E6F1FB;
+    --py-line:#B5D4F4;
+    --ai:#534AB7;
+    --ai-soft:#EEEDFE;
+    --ai-line:#CECBF6;
+    --amber:#B0730A;
+    --amber-soft:#FDF3E1;
+    --green:#0E7449;
+    --green-soft:#E7F6EF;
+    --red:#C23B33;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;padding:40px 24px 64px;
+    background:var(--bg);color:var(--ink);line-height:1.65;
+    font-family:"Microsoft YaHei","PingFang SC","Hiragino Sans GB","Source Han Sans SC",system-ui,-apple-system,sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1080px;margin:0 auto;}
+
+  header{
+    background:#1E3A6E;color:#fff;border-radius:20px;
+    padding:38px 40px 34px;position:relative;overflow:hidden;
+    box-shadow:0 18px 40px -20px rgba(30,58,110,.5);
+  }
+  header::after{
+    content:"13";position:absolute;right:30px;top:-28px;
+    font-size:170px;font-weight:800;color:rgba(255,255,255,.06);
+    font-family:Consolas,monospace;
+  }
+  .kicker{
+    display:inline-block;font-size:12.5px;letter-spacing:2px;
+    background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.24);
+    padding:4px 12px;border-radius:99px;margin-bottom:16px;position:relative;z-index:1;
+  }
+  header h1{margin:0 0 10px;font-size:30px;line-height:1.32;position:relative;z-index:1;}
+  header p{margin:0;max-width:680px;color:rgba(255,255,255,.86);font-size:14.5px;position:relative;z-index:1;}
+  .meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;position:relative;z-index:1;}
+  .meta span{font-size:13px;background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.2);padding:5px 13px;border-radius:99px;}
+
+  section{margin-top:44px;}
+  .sec-head{display:flex;align-items:baseline;gap:12px;margin-bottom:20px;}
+  .sec-head h2{margin:0;font-size:20px;letter-spacing:.4px;}
+  .sec-head .en{font-size:12px;color:var(--muted);letter-spacing:1.5px;text-transform:uppercase;}
+  .sec-head .rule{flex:1;height:1px;background:var(--line);}
+
+  /* 双阶段总览 */
+  .overview{display:grid;grid-template-columns:1fr 1fr;gap:18px;}
+  .ov-col{border-radius:16px;padding:22px 24px;border:1px solid;}
+  .ov-a{background:var(--py-soft);border-color:var(--py-line);}
+  .ov-b{background:var(--ai-soft);border-color:var(--ai-line);}
+  .ov-col h3{margin:0 0 4px;font-size:16px;}
+  .ov-a h3{color:#0C447C;}
+  .ov-b h3{color:#3C3489;}
+  .ov-col .sub{font-size:12.5px;margin-bottom:14px;}
+  .ov-a .sub{color:var(--py);}
+  .ov-b .sub{color:var(--ai);}
+  .ov-item{
+    background:#fff;border-radius:10px;padding:11px 13px;margin-bottom:9px;
+    font-size:13px;border:1px solid rgba(22,35,61,.07);
+  }
+  .ov-item b{display:block;font-size:13.5px;margin-bottom:2px;}
+  .ov-a .ov-item b{color:#0C447C;}
+  .ov-b .ov-item b{color:#3C3489;}
+  .ov-item em{font-style:normal;color:var(--muted);font-size:12px;}
+
+  /* 课程卡 */
+  .lesson{
+    background:var(--card);border:1px solid var(--line);border-radius:16px;
+    padding:0;overflow:hidden;margin-bottom:20px;
+    box-shadow:0 4px 18px -14px rgba(22,35,61,.3);
+  }
+  .l-head{
+    display:flex;flex-wrap:wrap;align-items:center;gap:12px;
+    padding:18px 24px;background:#F0F5FB;border-bottom:1px solid var(--line);
+  }
+  .l-no{
+    width:34px;height:34px;border-radius:9px;background:var(--py);color:#fff;
+    display:flex;align-items:center;justify-content:center;
+    font-size:14px;font-weight:700;flex:none;
+  }
+  .l-head h3{margin:0;font-size:17.5px;flex:1;min-width:200px;}
+  .l-head .clock{font-size:12.5px;color:var(--py);background:#fff;border:1px solid var(--py-line);border-radius:99px;padding:3px 11px;}
+  .l-body{padding:20px 24px 22px;}
+  .halves{display:grid;grid-template-columns:1fr 1fr;gap:18px;}
+  .half{padding-left:16px;border-left:3px solid var(--py-line);}
+  .half h4{
+    margin:0 0 9px;font-size:13.5px;color:var(--py);
+    letter-spacing:.4px;font-weight:700;
+  }
+  .half ul{margin:0;padding-left:17px;font-size:13.2px;color:var(--ink-2);}
+  .half li{margin-bottom:5px;}
+  .half code{
+    font-family:Consolas,"Courier New",monospace;font-size:12.3px;
+    background:#EEF3F9;color:#1D4E7E;padding:1px 5px;border-radius:4px;
+  }
+  .out{
+    margin-top:18px;background:var(--amber-soft);border-left:3px solid #E8940A;
+    border-radius:10px;padding:12px 15px;font-size:13.2px;
+  }
+  .out strong{display:block;font-size:11.5px;letter-spacing:1px;color:var(--amber);margin-bottom:3px;}
+
+  /* 表格 */
+  table{width:100%;border-collapse:collapse;background:var(--card);border-radius:12px;overflow:hidden;font-size:13.2px;}
+  th,td{padding:11px 15px;text-align:left;border-bottom:1px solid var(--line);}
+  th{background:#F0F3F9;font-size:12.5px;color:var(--ink-2);letter-spacing:.4px;font-weight:700;}
+  tr:last-child td{border-bottom:none;}
+  td.c{text-align:center;color:var(--py);font-weight:600;white-space:nowrap;}
+  td.note{color:var(--ink-2);}
+  .pill{
+    display:inline-block;font-size:12px;padding:1px 8px;border-radius:6px;
+    background:var(--green-soft);color:var(--green);font-weight:600;
+  }
+  .pill.read{background:var(--amber-soft);color:var(--amber);}
+
+  /* 节奏 */
+  .rhythm{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;}
+  .rh-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px;}
+  .rh-card h4{margin:0 0 12px;font-size:14.5px;color:var(--py);}
+  .rh-row{display:flex;gap:12px;font-size:13.2px;color:var(--ink-2);margin-bottom:8px;align-items:baseline;}
+  .rh-row b{
+    flex:none;width:52px;text-align:center;font-size:12.5px;
+    background:var(--py-soft);color:#1D4E7E;border-radius:6px;padding:2px 0;font-weight:700;
+  }
+  .rh-note{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line);font-size:12.8px;color:var(--muted);}
+
+  /* 阶段二 */
+  .phase2{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+  .p2{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--ai);border-radius:14px;padding:20px 22px;}
+  .p2 .range{font-size:11.5px;font-weight:700;color:#fff;background:var(--ai);border-radius:5px;padding:2px 8px;display:inline-block;}
+  .p2 h3{margin:11px 0 8px;font-size:16px;}
+  .p2 ul{margin:0;padding-left:17px;font-size:13px;color:var(--ink-2);}
+  .p2 li{margin-bottom:4px;}
+
+  /* 验收 */
+  .check{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px;}
+  .panel h3{margin:0 0 14px;font-size:15.5px;}
+  .yes,.no{font-size:13.2px;color:var(--ink-2);margin-bottom:10px;padding-left:20px;position:relative;}
+  .yes::before{content:"✓";position:absolute;left:0;color:var(--green);font-weight:800;}
+  .no::before{content:"✕";position:absolute;left:0;color:var(--red);font-weight:800;}
+
+  footer{margin-top:40px;padding-top:20px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted);text-align:center;}
+
+  @media (max-width:860px){
+    .overview,.halves,.rhythm,.phase2,.check{grid-template-columns:1fr;}
+    header{padding:28px 24px;}
+    header h1{font-size:23px;}
+  }
+  @media print{
+    body{background:#fff;padding:0;font-size:12px;}
+    header{box-shadow:none;border-radius:0;}
+    .lesson,.ov-col,.rh-card,.p2,.panel,table{box-shadow:none;break-inside:avoid;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="kicker">LEARNING ROADMAP · 新闻学专业定制</div>
+    <h1>Python 核心语法 → AI 理论与应用<br>13 次课学习地图</h1>
+    <p>前 4 次课把 Python 核心语法一次走完，每节课都产出一个真实可用的新闻小工具；第 5 次课起正式进入 AI 理论，前面写的工具直接变成 AI 的数据输入管道。</p>
+    <div class="meta">
+      <span>共 13 次课</span>
+      <span>每次 90 分钟（上 45′ + 下 45′）</span>
+      <span>第 1–4 次：Python 核心语法</span>
+      <span>第 5–13 次：AI 理论与应用</span>
+    </div>
+  </header>
+
+  <!-- 总览 -->
+  <section>
+    <div class="sec-head">
+      <h2>总体结构</h2><span class="en">Overview</span><div class="rule"></div>
+    </div>
+    <div class="overview">
+      <div class="ov-col ov-a">
+        <h3>阶段一 · Python 核心语法</h3>
+        <div class="sub">第 1–4 次课 ｜ 4 × 90 分钟</div>
+        <div class="ov-item"><b>01 起步与字符串</b><em>产出：新闻导语生成器</em></div>
+        <div class="ov-item"><b>02 容器与流程控制</b><em>产出：标题党检测器</em></div>
+        <div class="ov-item"><b>03 函数与文件处理</b><em>产出：稿件批量汇总表</em></div>
+        <div class="ov-item"><b>04 模块、类与综合实战</b><em>产出：新闻稿件分析器 v1.0</em></div>
+      </div>
+      <div class="ov-col ov-b">
+        <h3>阶段二 · AI 理论与应用</h3>
+        <div class="sub">第 5–13 次课 ｜ 9 × 90 分钟</div>
+        <div class="ov-item"><b>第 5–6 次课 · 理论地基</b><em>机器如何学习、数据预处理、评估指标</em></div>
+        <div class="ov-item"><b>第 7–10 次课 · 文本分析</b><em>中文分词、文本向量化、文本分类、情感分析</em></div>
+        <div class="ov-item"><b>第 11–13 次课 · 大模型应用</b><em>API 调用、提示词工程、RAG、综合作品</em></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 四节课详细 -->
+  <section>
+    <div class="sec-head">
+      <h2>阶段一逐节拆解（每节 90 分钟）</h2><span class="en">Lessons 1–4</span><div class="rule"></div>
+    </div>
+
+    <div class="lesson">
+      <div class="l-head">
+        <div class="l-no">01</div>
+        <h3>起步与字符串：让 Python 开口说话</h3>
+        <span class="clock">上 45′ + 下 45′</span>
+      </div>
+      <div class="l-body">
+        <div class="halves">
+          <div class="half">
+            <h4>上半 45′ · 起步</h4>
+            <ul>
+              <li>环境验证：安装确认、VSCode 运行第一个 <code>.py</code> 文件</li>
+              <li>输出与输入：<code>print</code> / <code>input</code></li>
+              <li>变量与命名规范、注释、缩进规则</li>
+              <li>四种基本类型：<code>int</code> / <code>float</code> / <code>str</code> / <code>bool</code></li>
+              <li><code>type()</code> 查看类型、类型转换</li>
+              <li>算术运算符、比较运算符</li>
+            </ul>
+          </div>
+          <div class="half">
+            <h4>下半 45′ · 字符串专题</h4>
+            <ul>
+              <li>索引与切片：<code>s[0]</code> / <code>s[-1]</code> / <code>s[2:5]</code></li>
+              <li>常用方法：<code>len</code> / <code>split</code> / <code>strip</code> / <code>replace</code> / <code>find</code> / <code>in</code></li>
+              <li>f-string 格式化输出</li>
+              <li>转义字符与多行字符串</li>
+            </ul>
+          </div>
+        </div>
+        <div class="out"><strong>本课产出</strong>新闻导语生成器：输入人名 + 事件 + 地点，程序自动拼出一句格式规范的新闻导语</div>
+      </div>
+    </div>
+
+    <div class="lesson">
+      <div class="l-head">
+        <div class="l-no">02</div>
+        <h3>容器与流程控制：让代码开始批量处理</h3>
+        <span class="clock">上 45′ + 下 45′</span>
+      </div>
+      <div class="l-body">
+        <div class="halves">
+          <div class="half">
+            <h4>上半 45′ · 数据容器</h4>
+            <ul>
+              <li>列表：<code>append</code> / <code>remove</code> / <code>insert</code> / 切片</li>
+              <li>排序：<code>sort</code> / <code>sorted</code> / <code>key</code> 参数</li>
+              <li>元组、集合（去重场景）</li>
+              <li>字典：键值对、<code>get</code> 取值、<code>items()</code> 遍历、嵌套字典</li>
+              <li><b>核心心智模型</b>：一条新闻 = 一个字典，一堆新闻 = 一个列表</li>
+            </ul>
+          </div>
+          <div class="half">
+            <h4>下半 45′ · 流程控制</h4>
+            <ul>
+              <li>条件判断：<code>if</code> / <code>elif</code> / <code>else</code></li>
+              <li>逻辑运算：<code>and</code> / <code>or</code> / <code>not</code> / <code>in</code> 成员判断</li>
+              <li>循环：<code>while</code>、<code>break</code> / <code>continue</code></li>
+              <li><code>for</code> 配 <code>range</code> / <code>enumerate</code> / <code>zip</code></li>
+              <li>列表推导式（一行搞定筛选与转换）</li>
+            </ul>
+          </div>
+        </div>
+        <div class="out"><strong>本课产出</strong>标题党检测器 + 词频统计雏形：把若干稿件放进列表，逐条判断是否命中敏感词组，输出名单</div>
+      </div>
+    </div>
+
+    <div class="lesson">
+      <div class="l-head">
+        <div class="l-no">03</div>
+        <h3>函数与文件处理：把重复劳动交给代码</h3>
+        <span class="clock">上 45′ + 下 45′</span>
+      </div>
+      <div class="l-body">
+        <div class="halves">
+          <div class="half">
+            <h4>上半 45′ · 函数</h4>
+            <ul>
+              <li><code>def</code> 定义函数、参数（位置 / 默认 / 关键字）</li>
+              <li>返回值 <code>return</code>、多返回值</li>
+              <li>变量作用域（局部 vs 全局）</li>
+              <li><code>lambda</code> 与内置函数 <code>sum</code> / <code>max</code> / <code>min</code> / <code>sorted</code></li>
+              <li>把上节课的检测逻辑封装成可复用函数</li>
+            </ul>
+          </div>
+          <div class="half">
+            <h4>下半 45′ · 文件与异常</h4>
+            <ul>
+              <li><code>open</code> 与 <code>with</code>、utf-8 编码问题</li>
+              <li>读文件、写文件、逐行处理</li>
+              <li><code>csv</code> 模块：读取与生成表格</li>
+              <li><code>json</code> 模块：结构化数据存取（为 AI 阶段铺路）</li>
+              <li><code>try / except</code> 异常处理</li>
+              <li><code>os</code> 遍历文件夹</li>
+            </ul>
+          </div>
+        </div>
+        <div class="out"><strong>本课产出</strong>稿件批量汇总表：一次性读完文件夹里所有 txt 稿件，自动输出一份包含文件名、字数、高频词的 CSV</div>
+      </div>
+    </div>
+
+    <div class="lesson">
+      <div class="l-head">
+        <div class="l-no">04</div>
+        <h3>模块、类与综合实战：把零件组装成工具</h3>
+        <span class="clock">上 45′ + 下 45′</span>
+      </div>
+      <div class="l-body">
+        <div class="halves">
+          <div class="half">
+            <h4>上半 45′ · 模块与类</h4>
+            <ul>
+              <li><code>import</code> / <code>from ... import</code>，模块与包的概念</li>
+              <li><code>pip install</code> 安装第三方库</li>
+              <li>常用标准库：<code>re</code> 正则、<code>random</code>、<code>datetime</code></li>
+              <li>类与对象：<code>class</code>、<code>__init__</code>、属性、方法、<code>self</code></li>
+              <li>对比理解：同一条新闻用「字典」和用「类」分别怎么表示</li>
+            </ul>
+          </div>
+          <div class="half">
+            <h4>下半 45′ · 综合实战</h4>
+            <ul>
+              <li>安装 jieba，中文分词入门</li>
+              <li>串联前三次课的全部零件：读文件 → 分词 → 词频 → 标签匹配 → 生成报告</li>
+              <li>把脚本拆成多个函数，整理成可维护的结构</li>
+              <li>用 Git 提交代码，推送到自己的课程仓库</li>
+            </ul>
+          </div>
+        </div>
+        <div class="out"><strong>本课产出</strong>新闻稿件分析器 v1.0：一个可以放进作品集的完整 Python 小工具，也是阶段二 AI 应用的数据入口</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 语法覆盖清单 -->
+  <section>
+    <div class="sec-head">
+      <h2>Python 核心语法覆盖清单</h2><span class="en">Coverage</span><div class="rule"></div>
+    </div>
+    <table>
+      <tr><th style="width:32%">语法板块</th><th style="width:18%">覆盖课次</th><th style="width:16%">目标深度</th><th>说明</th></tr>
+      <tr><td>变量、类型、运算符、输入输出</td><td class="c">第 1 次课</td><td><span class="pill">熟练</span></td><td class="note">能自由做类型转换与格式化输出</td></tr>
+      <tr><td>字符串与格式化</td><td class="c">第 1 次课</td><td><span class="pill">熟练</span></td><td class="note">文本处理是新闻场景的基本功</td></tr>
+      <tr><td>列表 / 元组 / 集合 / 字典</td><td class="c">第 2 次课</td><td><span class="pill">熟练</span></td><td class="note">容器思维是后续一切数据处理的地基</td></tr>
+      <tr><td>条件、循环、列表推导式</td><td class="c">第 2 次课</td><td><span class="pill">熟练</span></td><td class="note">批量处理的核心能力</td></tr>
+      <tr><td>函数、参数、作用域</td><td class="c">第 3 次课</td><td><span class="pill">熟练</span></td><td class="note">代码复用的分水岭</td></tr>
+      <tr><td>文件读写、CSV / JSON、异常处理</td><td class="c">第 3 次课</td><td><span class="pill">熟练</span></td><td class="note">AI 阶段调接口全靠这三样</td></tr>
+      <tr><td>模块、pip、常用标准库</td><td class="c">第 4 次课</td><td><span class="pill">会用</span></td><td class="note">会装库、会查文档即可</td></tr>
+      <tr><td>类与对象</td><td class="c">第 4 次课</td><td><span class="pill read">看懂为主</span></td><td class="note">阶段二用 pandas / sklearn 时满屏都是「对象.方法()」，必须读得懂，但不必会写复杂类</td></tr>
+    </table>
+    <p style="font-size:13px;color:var(--muted);margin-top:14px;">
+      <b>刻意不教</b>：面向对象进阶（继承、多态）、装饰器、生成器、算法刷题 —— 时间全部让给数据处理与真实场景。
+    </p>
+  </section>
+
+  <!-- 节奏 -->
+  <section>
+    <div class="sec-head">
+      <h2>每次课 90 分钟标准节奏</h2><span class="en">Rhythm</span><div class="rule"></div>
+    </div>
+    <div class="rhythm">
+      <div class="rh-card">
+        <h4>上半 45 分钟 · 输入</h4>
+        <div class="rh-row"><b>10′</b><span>回顾上次作业，讲评典型错误</span></div>
+        <div class="rh-row"><b>25′</b><span>新知识精讲，边讲边现场敲代码演示</span></div>
+        <div class="rh-row"><b>10′</b><span>跟着敲一遍，当场解决环境与语法问题</span></div>
+      </div>
+      <div class="rh-card">
+        <h4>下半 45 分钟 · 输出</h4>
+        <div class="rh-row"><b>5′</b><span>易错点提醒</span></div>
+        <div class="rh-row"><b>30′</b><span>独立完成课堂任务（自己写，我在旁边改）</span></div>
+        <div class="rh-row"><b>10′</b><span>成果讲评 + 布置课后作业</span></div>
+        <div class="rh-note">课间休息 5–10 分钟。核心原则：每次课必须交出一个能跑起来的产出物，否则这节课不算完成。</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 阶段二 -->
+  <section>
+    <div class="sec-head">
+      <h2>阶段二预览：第 5–13 次课</h2><span class="en">Phase 2</span><div class="rule"></div>
+    </div>
+    <div class="phase2">
+      <div class="p2">
+        <span class="range">第 5–6 次课</span>
+        <h3>理论地基</h3>
+        <ul>
+          <li>机器学习到底在做什么</li>
+          <li>特征与标签、训练集与测试集</li>
+          <li>数据预处理与清洗</li>
+          <li>准确率 / 精确率 / 召回率 / F1</li>
+        </ul>
+      </div>
+      <div class="p2">
+        <span class="range">第 7–10 次课</span>
+        <h3>文本分类与情感分析</h3>
+        <ul>
+          <li>中文分词与停用词处理</li>
+          <li>文本向量化：词袋、TF-IDF、词向量</li>
+          <li>文本分类模型实战（新闻主题归类）</li>
+          <li>情感分析：情感词典法 + 模型法</li>
+          <li>语料全部使用新闻文本</li>
+        </ul>
+      </div>
+      <div class="p2">
+        <span class="range">第 11–13 次课</span>
+        <h3>大模型应用与作品</h3>
+        <ul>
+          <li>大模型 API 调用与参数控制</li>
+          <li>提示词工程与结构化输出</li>
+          <li>RAG 检索问答：让采访资料可被提问</li>
+          <li>新闻摘要、标题生成等真实场景</li>
+          <li>结课综合作品</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 验收 -->
+  <section>
+    <div class="sec-head">
+      <h2>四节课后的验收标准</h2><span class="en">Milestone</span><div class="rule"></div>
+    </div>
+    <div class="check">
+      <div class="panel">
+        <h3>你应该能做到</h3>
+        <div class="yes">独立写出 80 行以内、带函数、能读写文件的脚本</div>
+        <div class="yes">看得懂报错信息，并自己定位修复</div>
+        <div class="yes">读懂 AI 生成的代码，并改得动</div>
+        <div class="yes">手里有一个跑得起来、能放进作品集的小工具</div>
+      </div>
+      <div class="panel">
+        <h3>你不需要做到</h3>
+        <div class="no">背诵语法细节、手写算法题</div>
+        <div class="no">写出「优雅」的代码或复杂类结构</div>
+        <div class="no">记住每一个函数的参数，会查文档就行</div>
+        <div class="no">追求代码量，宁可少而精、每行都懂</div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    新闻学专业 · Python 核心语法 → AI 理论与应用 · 13 次课学习地图 ｜ 每完成一次课，在对应卡片上打勾
+  </footer>
+
+</div>
+</body>
+</html>

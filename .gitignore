@@ -1,19 +1,37 @@
 # Python 缓存与临时文件
 __pycache__/
 *.py[cod]
+*$py.class
 *.so
+.Python
+build/
+dist/
+*.egg-info/
 
 # 虚拟环境
 .venv/
 venv/
 env/
 
+# Jupyter Notebook
+.ipynb_checkpoints/
+*.ipynb~
+
 # 编辑器/系统文件
 .vscode/
 .idea/
 .DS_Store
 Thumbs.db
+desktop.ini
 
 # 测试与日志
 .pytest_cache/
 *.log
+
+# 环境与密钥
+.env
+*.key
+
+# 数据（大文件不入库，按需开启）
+# data/*
+# !data/.gitkeep
