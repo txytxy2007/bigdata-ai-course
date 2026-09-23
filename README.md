@@ -5,16 +5,18 @@
 ## 目录结构
 
 ```
-bigdata-ai-course/
-├── README.md            # 仓库说明（本文件）
-├── .gitignore           # Git 忽略规则（自动忽略缓存/临时文件）
-├── week01/              # 按周存放课程代码，如 week01、week02 ...
-├── scripts/             # Python 脚本（.py）
-├── notebooks/           # Jupyter 笔记本（.ipynb）
-├── notes/               # 课堂笔记
-├── assignments/         # 课程作业
-├── labs/                # 实验代码
-└── data/                # 数据文件
+bigdata-ai-assignments/
+├── .vscode/                     # VSCode 工作区配置
+├── assignments/                 # 课程作业
+├── concept-learning-materials/  # 概念学习资料
+├── data/                        # 数据文件
+├── docs/                        # 文档与学习资料
+├── notebooks/                   # Jupyter 笔记本（.ipynb）
+├── scripts/                     # Python 脚本（.py）
+├── .gitignore                   # Git 忽略规则
+├── LICENSE                      # 开源协议
+├── README.md                    # 仓库说明（本文件）
+└── requirements.txt             # 依赖清单
 ```
 
 ## 日常使用流程（Git 三步曲）
@@ -41,11 +43,18 @@ pip 已配置清华镜像源，安装依赖更快：
 pip config set global.index-url https://mirrors.tuna.tsinghua.edu.cn/pypi/web/simple
 ```
 
+安装依赖：
+
+```bash
+pip install -r requirements.txt
+```
+
 ## 快速开始
 
 ```bash
 # 运行 Python 脚本
 python scripts/01.py
+python scripts/02.py
 
 # 执行 Jupyter 笔记本（也可在 VSCode 中直接打开 notebooks/01.ipynb）
 python -m jupyter nbconvert --to notebook --execute --inplace notebooks/01.ipynb

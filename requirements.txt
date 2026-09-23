@@ -1,0 +1,14 @@
+# 课程作业依赖
+
+# 数据处理
+numpy>=1.26.0
+pandas>=2.1.0
+
+# 可视化
+matplotlib>=3.8.0
+
+# Jupyter 笔记本支持
+jupyter>=1.0.0
+notebook>=7.0.0
+nbconvert>=7.0.0
+ipykernel>=6.29.0
