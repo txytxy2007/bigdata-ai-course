@@ -149,7 +149,6 @@ section{padding:86px 24px;max-width:1040px;margin:0 auto;position:relative;z-ind
   border-radius:24px;font-size:14px;cursor:pointer;background:transparent;font-family:inherit;
 }
 .player .pick:hover{background:var(--cinnabar);color:#fff}
-.video-note{font-size:13px;color:var(--ink-soft);text-align:center;margin-top:16px;line-height:1.9}
 
 .end{text-align:center;padding-bottom:110px}
 .end .big{font-size:clamp(30px,6vw,52px);color:var(--cinnabar);letter-spacing:10px;font-weight:400;margin-bottom:20px}
@@ -357,21 +356,11 @@ footer{text-align:center;padding:24px;font-size:12px;color:var(--ink-soft);borde
     <div class="player" id="player">
       <video id="vid" controls playsinline></video>
       <div class="play" id="playIcon"></div>
-      <div class="pt">视频预留位</div>
-      <div class="ps">把你收集的敦煌影像素材放进来</div>
       <button class="pick" id="pickVideo">＋ 插入本地视频</button>
     </div>
-    <p class="video-note">
-      点击上方按钮选择电脑里的 mp4 / webm 视频，即可在此播放。<br>
-      视频只在你的浏览器本地预览，不会上传，也不会写进文件——交作业时把视频文件和本 HTML 放同一文件夹即可。
-    </p>
   </div>
 </section>
 
-<footer>
-  敦煌 · 千年回响 &nbsp;|&nbsp; 敦煌文化数字展 &nbsp;|&nbsp; 一眼千年，遇见敦煌<br>
-  <span style="opacity:.75;font-size:11px">图片来源：飞天/九色鹿/祥云/金色背景为 AI 生成壁画风格素材 · 如需替换为真实文物图，见 dunhuang-assets/图片来源清单.md</span>
-</footer>
 
 <input type="file" id="imgInput" accept="image/*" hidden>
 <input type="file" id="videoInput" accept="video/*" hidden>
